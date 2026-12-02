@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>IELTS Academic Writing Task 1 - Timed Practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f3f5f9;color:#1b2333;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{background:#14325c;color:#fff;border-radius:14px;padding:20px}
+header h1{margin:0 0 4px;font-size:22px}header p{margin:0;opacity:.85;font-size:14px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-top:14px;box-shadow:0 1px 4px #0001}
+h2{margin:0 0 10px;font-size:18px;color:#14325c}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d5dbe6;padding:6px;text-align:center}th{background:#e8eef8}
+.ar{direction:rtl;text-align:right;color:#46536b;font-size:14px;background:#f6f8fc;border-radius:8px;padding:6px 10px;margin:4px 0}
+ol{padding-left:20px}li{margin-bottom:6px}
+#timer{font-size:54px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:#14325c}
+#timer.low{color:#c0392b}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+button{border:0;border-radius:10px;padding:12px 18px;font-size:16px;background:#14325c;color:#fff;cursor:pointer}
+button.sec{background:#e1e7f1;color:#14325c}button:disabled{opacity:.4}
+textarea{width:100%;min-height:300px;font-size:16px;padding:12px;border:1px solid #b9c3d6;border-radius:10px;font-family:inherit}
+#wc{font-weight:600}#wc.ok{color:#1e8449}#wc.bad{color:#c0392b}
+svg{width:100%;height:auto}
+footer{text-align:center;font-size:12px;color:#6b7690;margin:16px 0}
+</style></head><body><div class="wrap">
+<header><h1>IELTS Academic Writing Task 1</h1><p>Timed practice for Hassan Al-Ghamdi &middot; Prepared by Dr. Mohamed Hamdy</p></header>
+
+<div class="card"><h2>The task</h2>
+<p><b>You should spend about 20 minutes on this task.</b></p>
+<p>The line graph and table below show the percentage of commuters in Cityford who used four types of transport to travel to work between 2000 and 2020.</p>
+<p><b>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</b></p>
+<p><b>Write at least 150 words.</b></p>
+<div class="ar">المطلوب: لخّص المعلومات في الرسم والجدول، اختار أهم الملامح وقارن. اكتب 150 كلمة على الأقل في 20 دقيقة.</div>
+<svg id="chart" viewBox="0 0 640 330"></svg>
+<table><tr><th>Year</th><th>Car</th><th>Bus</th><th>Train</th><th>Bicycle</th></tr>
+<tr><td>2000</td><td>45</td><td>30</td><td>20</td><td>5</td></tr>
+<tr><td>2005</td><td>52</td><td>28</td><td>12</td><td>8</td></tr>
+<tr><td>2010</td><td>58</td><td>22</td><td>8</td><td>12</td></tr>
+<tr><td>2015</td><td>55</td><td>20</td><td>7</td><td>18</td></tr>
+<tr><td>2020</td><td>48</td><td>18</td><td>8</td><td>26</td></tr></table>
+<p style="font-size:12px;color:#6b7690">Figures are invented for practice (percentage of commuters).</p></div>
+
+<div class="card"><h2>5-step plan</h2><ol>
+<li>Intro: paraphrase the question (1-2 sentences).<div class="ar">قدّم: أعد صياغة السؤال بكلماتك.</div></li>
+<li>Overview: 2-3 main trends, no numbers.<div class="ar">النظرة العامة: أهم اتجاهين أو ثلاثة بدون أرقام.</div></li>
+<li>Body 1: describe car and bus with data.<div class="ar">الفقرة 1: السيارة والباص مع الأرقام.</div></li>
+<li>Body 2: describe train and bicycle with data.<div class="ar">الفقرة 2: القطار والدراجة مع الأرقام.</div></li>
+<li>Check: tenses, numbers, linking words, spelling.<div class="ar">راجع الأزمنة والأرقام وأدوات الربط والإملاء.</div></li></ol></div>
+
+<div class="card"><h2>Timer and answer</h2>
+<div id="timer">20:00</div>
+<div class="btns"><button id="start">Start</button><button id="pause" class="sec" disabled>Pause</button><button id="done" class="sec" disabled>I finished</button><button id="reset" class="sec">Start over</button></div>
+<textarea id="ans" placeholder="Press Start, then write your answer here..." disabled></textarea>
+<p>Words: <span id="wc" class="bad">0</span> / 150 minimum</p>
+<div class="btns"><button id="copy">Copy my answer</button></div>
+<div class="ar">بعد ما تخلص اضغط Copy my answer وابعت النص للدكتور محمد على واتساب. لو قفلت الصفحة النص بيتمسح.</div>
+<p id="msg" style="text-align:center;color:#1e8449"></p></div>
+<footer>Prepared by Dr. Mohamed Hamdy</footer></div>
+<script>
+const D={Car:[45,52,58,55,48,'#c0392b'],Bus:[30,28,22,20,18,'#2471a3'],Train:[20,12,8,7,8,'#1e8449'],Bicycle:[5,8,12,18,26,'#d68910']},Y=[2000,2005,2010,2015,2020];
+(function(){let s='<rect width="640" height="330" fill="#fff"/>';const x=i=>70+i*130,y=v=>270-v*4;
+for(let v=0;v<=60;v+=10)s+=`<line x1="70" x2="590" y1="${y(v)}" y2="${y(v)}" stroke="#e3e8f0"/><text x="60" y="${y(v)+4}" font-size="12" text-anchor="end">${v}</text>`;
+Y.forEach((t,i)=>s+=`<text x="${x(i)}" y="292" font-size="12" text-anchor="middle">${t}</text>`);
+s+='<text x="12" y="20" font-size="12">% of commuters</text>';let ly=0;
+for(const k in D){const a=D[k],c=a[5];s+=`<polyline fill="none" stroke="${c}" stroke-width="3" points="${[0,1,2,3,4].map(i=>x(i)+','+y(a[i])).join(' ')}"/>`;
+[0,1,2,3,4].forEach(i=>s+=`<circle cx="${x(i)}" cy="${y(a[i])}" r="4" fill="${c}"/>`);
+s+=`<rect x="${110+ly*120}" y="304" width="14" height="14" fill="${c}"/><text x="${130+ly*120}" y="316" font-size="13">${k}</text>`;ly++}
+document.getElementById('chart').innerHTML=s})();
+const T=1200;let left=T,iv=null,run=false;const $=id=>document.getElementById(id),ans=$('ans');
+const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const words=()=>(ans.value.trim().match(/\S+/g)||[]).length;
+function upd(){$('timer').textContent=fmt(left);$('timer').className=left<120?'low':''}
+function wc(){const w=words();$('wc').textContent=w;$('wc').className=w>=150?'ok':'bad'}
+function stop(){clearInterval(iv);run=false}
+function end(){stop();ans.disabled=true;$('start').disabled=true;$('pause').disabled=true;$('done').disabled=true}
+$('start').onclick=()=>{if(run)return;run=true;ans.disabled=false;ans.focus();$('start').disabled=true;$('pause').disabled=false;$('done').disabled=false;
+const t0=Date.now(),l0=left;iv=setInterval(()=>{left=Math.max(0,l0-Math.floor((Date.now()-t0)/1000));upd();if(left<=0){end();$('msg').textContent="Time's up. Press Copy my answer."}},250)};
+$('pause').onclick=()=>{if(run){stop();ans.disabled=true;$('pause').textContent='Resume';$('start').disabled=true}else if(left>0){$('pause').textContent='Pause';$('start').disabled=false;$('start').click()}};
+$('done').onclick=()=>{end();$('msg').textContent='Finished. Press Copy my answer.'};
+$('reset').onclick=()=>{if(!confirm('Start over? Your text will be cleared.'))return;stop();left=T;ans.value='';ans.disabled=true;$('start').disabled=false;$('pause').disabled=true;$('pause').textContent='Pause';$('done').disabled=true;$('msg').textContent='';upd();wc()};
+ans.oninput=wc;
+$('copy').onclick=async()=>{const used=T-left,t=ans.value+'\n\n[Words: '+words()+' | Time used: '+fmt(used)+']';
+try{await navigator.clipboard.writeText(t)}catch(e){ans.disabled=false;ans.select();document.execCommand('copy')}
+$('msg').textContent='Copied. Paste it to Dr. Mohamed on WhatsApp.'};
+upd();
+</script></body></html>
